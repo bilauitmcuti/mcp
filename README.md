@@ -191,6 +191,7 @@ Opening `/mcp` in a browser is not a tool call. MCP calls use `POST`. `GET /mcp/
 | `/mcp` | Yes (Bearer) | MCP Streamable HTTP |
 | `/mcp/health` | No | Health JSON |
 | `/sign-in` | No | Google sign-in page |
+| `/sign-in/error` | No | OAuth and sign-in errors that cannot be retried on `/sign-in` |
 | `/consent` | No | OAuth consent for MCP clients |
 | `/api/auth/*` | Varies | Better Auth (sessions, OAuth, `callback/google`, and the rest) |
 | `/.well-known/*` | No | OAuth and OIDC discovery for MCP clients |

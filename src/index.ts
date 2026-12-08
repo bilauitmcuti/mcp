@@ -74,16 +74,18 @@ export default {
 
     if (
       pathname === "/sign-in" ||
+      pathname === "/sign-in/error" ||
       pathname === "/consent" ||
       pathname.startsWith("/.well-known/") ||
       pathname === "/api/auth" ||
       pathname.startsWith("/api/auth/")
     ) {
-      const [{ handleAuthMigrate, handleAuthRequest }, { consentPage, signInPage }] = await Promise.all([
+      const [{ handleAuthMigrate, handleAuthRequest }, { authErrorPage, consentPage, signInPage }] = await Promise.all([
         import("./lib/auth-http"),
         import("./lib/auth-pages"),
       ])
       const authRuntime = { backgroundTasks: waitUntil }
+      if (pathname === "/sign-in/error") return withRobots(authErrorPage(request))
       if (pathname === "/sign-in") return withRobots(signInPage())
       if (pathname === "/consent") return withRobots(await consentPage(request, env, authRuntime))
       if (pathname === "/api/auth/__migrate") {

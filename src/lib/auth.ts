@@ -50,6 +50,9 @@ export function createAuth(request: Request, env: Env, hooks?: AuthRuntimeHooks)
     basePath: AUTH_BASE_PATH,
     secret,
     disabledPaths: ["/token"],
+    onAPIError: {
+      errorURL: "/sign-in/error",
+    },
     account: {
       encryptOAuthTokens: true,
     },

@@ -177,6 +177,29 @@ function signedQuery(url: URL): string | undefined {
   return new URLSearchParams([...params].filter(([key]) => signed.has(key))).toString()
 }
 
+const AUTH_ERROR_COPY: Record<string, string> = {
+  state_mismatch: "This sign-in could not be verified. Start again from the MCP client.",
+  state_not_found: "This sign-in could not be verified. Start again from the MCP client.",
+  invalid_callback_request: "This sign-in could not be verified. Start again from the MCP client.",
+  invalid_redirect: "This client's redirect URL is not allowed. Start again from a supported client.",
+  invalid_client: "Start again from the MCP client.",
+  unsupported_response_type: "Start again from the MCP client.",
+  access_denied: "Start again from the MCP client.",
+}
+
+function authErrorMessage(code: string | null): string {
+  if (!code || !/^[A-Za-z0-9_-]+$/.test(code)) return "Sign-in did not finish. Start again from the MCP client."
+  return AUTH_ERROR_COPY[code] ?? "Sign-in did not finish. Start again from the MCP client."
+}
+
+export function authErrorPage(request: Request): Response {
+  const message = authErrorMessage(new URL(request.url).searchParams.get("error"))
+  return page(
+    "Sign-in did not finish — Bila UiTM Cuti",
+    `<h2>Sign-in did not finish</h2><p>${escapeHtml(message)}</p>`,
+  )
+}
+
 export function signInPage(): Response {
   return page(
     "Sign in — Bila UiTM Cuti",
@@ -190,7 +213,18 @@ export function signInPage(): Response {
 <p id="hint" class="fine"></p>
 <script>
   const params = new URLSearchParams(location.search)
-  const signed = params.get("sig") ? location.search.slice(1) : ""
+  const errorCode = params.get("error")
+  params.delete("error")
+  params.delete("error_description")
+  const query = params.toString()
+  const returnTo = location.pathname + (query ? "?" + query : "")
+  const signed = params.get("sig") ? query : ""
+  const errorEl = document.getElementById("error")
+  if (errorCode && errorEl) {
+    errorEl.textContent = errorCode === "access_denied"
+      ? "Google sign-in was cancelled. Try again."
+      : "Sign-in did not finish. Try again."
+  }
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
   async function resume() {
     if (!signed) return
@@ -212,7 +246,7 @@ export function signInPage(): Response {
   }
   document.getElementById("google").onclick = async () => {
     document.getElementById("error").textContent = ""
-    const body = { provider: "google", callbackURL: location.href }
+    const body = { provider: "google", callbackURL: returnTo, errorCallbackURL: returnTo }
     if (signed) body.oauth_query = signed
     const response = await fetch("/api/auth/sign-in/social", {
       method: "POST",
