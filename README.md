@@ -140,7 +140,7 @@ Use a custom connector and choose OAuth when the client asks. Sign in with Googl
 
 ### Claude plugin
 
-`plugin/bila-uitm-cuti` is an optional Claude install of the same workflow. Zip that folder and upload it under Customize → Plugins, or from this repo run `claude --plugin-dir plugin/bila-uitm-cuti`. Other clients do not need the plugin. A connected client gets the server instructions: which tool to call, that a session id has to come from `get_academic_meta`, and how to phrase the answer.
+`plugin/bila-uitm-cuti` is an optional, skill-only Claude install of the same workflow. It bundles no MCP server, so add the connector above separately. Zip that folder and upload it under Customize → Plugins, or from this repo run `claude --plugin-dir plugin/bila-uitm-cuti`. Other clients do not need the plugin. A connected client gets the server instructions: which tool to call, that a session id has to come from `get_academic_meta`, and how to phrase the answer.
 
 ### Check the host
 
