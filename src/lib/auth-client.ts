@@ -1,4 +1,3 @@
-import { apiKeyClient } from "@better-auth/api-key/client"
 import { createAuthClient } from "better-auth/client"
 
 import { AUTH_BASE_PATH } from "./auth"
@@ -9,6 +8,5 @@ export function createMcpAuthClient(baseURL: string) {
   return createAuthClient({
     baseURL: origin,
     basePath: AUTH_BASE_PATH,
-    plugins: [apiKeyClient()],
   })
 }
