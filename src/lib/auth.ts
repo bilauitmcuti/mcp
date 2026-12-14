@@ -1,4 +1,3 @@
-import { apiKey } from "@better-auth/api-key"
 import { cimd } from "@better-auth/cimd"
 import { dash } from "@better-auth/infra"
 import { mcp } from "@better-auth/mcp"
@@ -89,9 +88,6 @@ export function createAuth(request: Request, env: Env, hooks?: AuthRuntimeHooks)
     plugins: [
       dash({
         apiKey: env.BETTER_AUTH_API_KEY?.trim() || undefined,
-      }),
-      apiKey({
-        defaultPrefix: "bilauitmcuti",
       }),
       jwt({ disableSettingJwtHeader: true }),
       mcp({
