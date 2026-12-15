@@ -9,7 +9,6 @@ const AUTH_TABLES = [
   "session",
   "account",
   "verification",
-  "apikey",
   "jwks",
   "oauthClient",
   "oauthResource",

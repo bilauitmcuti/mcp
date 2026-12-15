@@ -9,6 +9,10 @@ routes = [
   { pattern = "mcp.bilauitmcuti.com", zone_name = "bilauitmcuti.com", custom_domain = true },
 ]
 
+# Daily prune of expired and rotated Better Auth rows (src/lib/auth-cleanup.ts).
+[triggers]
+crons = ["17 19 * * *"]
+
 [vars]
 MCP_API_BASE_URL = "https://api.bilauitmcuti.com"
 DOCS_BASE_URL = "https://docs.bilauitmcuti.com"
@@ -31,4 +35,25 @@ simple = { limit = 120, period = 60 }
 [[ratelimits]]
 name = "STANDARD_RATE_LIMIT"
 namespace_id = "2002"
+simple = { limit = 10, period = 10 }
+
+# Used by `wrangler preview` (Workers Builds on non-production branches).
+# Keep these separate from production: own D1 database and rate-limit namespaces.
+[previews.vars]
+MCP_API_BASE_URL = "https://api.bilauitmcuti.com"
+DOCS_BASE_URL = "https://docs.bilauitmcuti.com"
+BETTER_AUTH_URL = "https://mcp-preview.bilauitmcuti.com"
+
+[[previews.d1_databases]]
+binding = "DB"
+database_id = "e7297029-cd64-4a75-9ed5-78d56dd641bd"
+
+[[previews.ratelimits]]
+name = "API_RATE_LIMIT"
+namespace_id = "2101"
+simple = { limit = 120, period = 60 }
+
+[[previews.ratelimits]]
+name = "STANDARD_RATE_LIMIT"
+namespace_id = "2102"
 simple = { limit = 10, period = 10 }

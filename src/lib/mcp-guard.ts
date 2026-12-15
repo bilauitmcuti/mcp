@@ -13,8 +13,20 @@ async function callerEmail(env: Env, claims: JWTPayload): Promise<{ email?: stri
   const email = typeof claims.email === "string" ? claims.email : undefined
   const hostedDomain = typeof claims.hd === "string" ? claims.hd : undefined
   if (email || !env.DB || typeof claims.sub !== "string") return { email, hostedDomain }
+  const cached = emailBySub.get(claims.sub)
+  if (cached) return { email: cached, hostedDomain }
   const row = await env.DB.prepare("SELECT email FROM user WHERE id = ?").bind(claims.sub).first<{ email: string }>()
+  if (row?.email) rememberEmail(claims.sub, row.email)
   return { email: row?.email, hostedDomain }
+}
+
+/** Per-isolate cache so repeat tool calls skip the D1 read. A user's email does not change. */
+const emailBySub = new Map<string, string>()
+const EMAIL_CACHE_MAX = 500
+
+function rememberEmail(sub: string, email: string): void {
+  if (emailBySub.size >= EMAIL_CACHE_MAX) emailBySub.delete(emailBySub.keys().next().value!)
+  emailBySub.set(sub, email)
 }
 
 export async function handleProtectedMcp(

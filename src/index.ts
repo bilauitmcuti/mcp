@@ -137,4 +137,14 @@ export default {
     })
     return withRobots(finalResponse)
   },
-}
+
+  async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    if (!env.DB) return
+    const { pruneAuthData } = await import("./lib/auth-cleanup")
+    ctx.waitUntil(
+      pruneAuthData(env.DB)
+        .then((deleted) => console.info("[auth-cleanup] pruned", deleted))
+        .catch((error: unknown) => console.error("[auth-cleanup] failed", { error })),
+    )
+  },
+} satisfies ExportedHandler<Env>
