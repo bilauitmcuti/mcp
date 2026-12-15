@@ -65,6 +65,9 @@ export function createAuth(request: Request, env: Env, hooks?: AuthRuntimeHooks)
       }),
     },
     advanced: {
+      database: {
+        joins: true,
+      },
       ipAddress: {
         ipAddressHeaders: ["cf-connecting-ip"],
       },
