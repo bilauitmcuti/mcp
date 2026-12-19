@@ -9,6 +9,10 @@ routes = [
   { pattern = "mcp.bilauitmcuti.com", zone_name = "bilauitmcuti.com", custom_domain = true },
 ]
 
+# Icons, robots.txt and the web manifest. Matching paths are served before the Worker runs.
+[assets]
+directory = "./public"
+
 # Daily prune of expired and rotated Better Auth rows (src/lib/auth-cleanup.ts).
 [triggers]
 crons = ["17 19 * * *"]

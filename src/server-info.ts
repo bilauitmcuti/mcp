@@ -23,10 +23,12 @@ export const MCP_INSTRUCTIONS = [
 ].join("\n")
 
 const DEFAULT_DOCS_BASE = "https://docs.bilauitmcuti.com"
+/** Icons are served from the MCP origin itself (public/), so clients resolve them on the connector's own host. */
+const DEFAULT_ICON_BASE = "https://mcp.bilauitmcuti.com"
 
-export function buildMcpServerInfo(docsBaseUrl = DEFAULT_DOCS_BASE) {
+export function buildMcpServerInfo(docsBaseUrl = DEFAULT_DOCS_BASE, iconBaseUrl = DEFAULT_ICON_BASE) {
   const docs = docsBaseUrl.replace(/\/+$/, "")
-  const iconBase = `${docs}/listing`
+  const iconBase = iconBaseUrl.replace(/\/+$/, "")
   return {
     name: MCP_SERVER_NAME,
     version: MCP_SERVER_VERSION,
@@ -34,9 +36,10 @@ export function buildMcpServerInfo(docsBaseUrl = DEFAULT_DOCS_BASE) {
     description: MCP_SERVER_DESCRIPTION,
     websiteUrl: `${docs}/mcp-server`,
     icons: [
-      { src: `${iconBase}/icon-16.png`, mimeType: "image/png", sizes: ["16x16"] },
-      { src: `${iconBase}/icon-32.png`, mimeType: "image/png", sizes: ["32x32"] },
+      { src: `${iconBase}/favicon-16x16.png`, mimeType: "image/png", sizes: ["16x16"] },
+      { src: `${iconBase}/favicon-32x32.png`, mimeType: "image/png", sizes: ["32x32"] },
       { src: `${iconBase}/icon-48.png`, mimeType: "image/png", sizes: ["48x48"] },
+      { src: `${iconBase}/icon-192.png`, mimeType: "image/png", sizes: ["192x192"] },
       { src: `${iconBase}/icon-512.png`, mimeType: "image/png", sizes: ["512x512"] },
     ],
   }
