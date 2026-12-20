@@ -1,7 +1,8 @@
 {
   "name": "bila-uitm-cuti",
   "displayName": "Bila UiTM Cuti",
-  "version": "1.0.2",
+  "version": "1.0.3",
+  "icon": "./logo.png",
   "description": "Answer UiTM academic-calendar and Malaysia public-holiday questions from the Bila UiTM Cuti connector.",
   "author": {
     "name": "Bila UiTM Cuti",
